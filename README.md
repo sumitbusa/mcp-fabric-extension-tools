@@ -25,7 +25,7 @@ It includes:
 - `apps/demo-services/trade-service` — runnable Node trade API
 - `apps/demo-services/money-market-service` — runnable Node money-market API
 - `apps/demo-services/settlement-risk-spring` — Spring-style source + runnable Node mock server
-- `apps/demo-services/broker-money-market-service` — JPMC-style broker inventory, maturity ladder, top accounts, investor and issuer analytics
+- `apps/demo-services/broker-money-market-service` — broker-style broker inventory, maturity ladder, top accounts, investor and issuer analytics
 - `apps/demo-services/dtcc-intraday-service` — large intraday obligations dataset for realtime-style demos
 - `apps/demo-services/reference-data-service` — investor, issuer, account, and counterparty link reference data
 - `tools/generator-cli` — scan + cache + catalog generator
@@ -140,7 +140,7 @@ Try:
 - `Find trade T-1001`
 - `Show settlement details for trade T-1002`
 - `List money market rates for USD`
-- `Show JPMC broker outstanding for USD, top accounts, and maturity ladder`
+- `Show broker broker outstanding for USD, top accounts, and maturity ladder`
 - `Get DTCC intraday summary for USD and enrich the largest issuer and investor`
 - `Show reference data for issuer ISS-002 and investor INV-001`
 - `Get counterparty CP-001 limits`
@@ -575,7 +575,7 @@ The sample services no longer use workspace JSON seed files for business data. T
 
 Try these prompts with `fabric_resolve_query` to show plan + aggregation + enrichment:
 
-- `Show JPMC broker outstanding for USD, then enrich the top issuer and top investor with reference data.`
+- `Show broker broker outstanding for USD, then enrich the top issuer and top investor with reference data.`
 - `Get DTCC intraday summary for USD, then show the peak account and issuer details.`
 - `List the top broker accounts for USD and summarize their investor and issuer concentration.`
 - `Find trades for counterparty CP-001, map it to investor and issuer reference data, and summarize exposure context.`
