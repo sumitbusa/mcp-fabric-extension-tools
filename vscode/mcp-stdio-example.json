@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "mcp-fabric-stdio": {
+      "command": "node",
+      "args": [
+        "apps/mcp-fabric-server/index.js"
+      ],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}

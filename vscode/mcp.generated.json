@@ -1,0 +1,74 @@
+{
+  "servers": {
+    "mcpFabricRemote": {
+      "type": "http",
+      "url": "http://localhost:3333/mcp"
+    },
+    "trade_service_generated": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "apps/mcp-fabric-server/catalog-runtime.js"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "CATALOG_FILE": "${workspaceFolder}/generated/catalog/trade-service.json"
+      }
+    },
+    "money_market_service_generated": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "apps/mcp-fabric-server/catalog-runtime.js"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "CATALOG_FILE": "${workspaceFolder}/generated/catalog/money-market-service.json"
+      }
+    },
+    "settlement_risk_spring_generated": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "apps/mcp-fabric-server/catalog-runtime.js"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "CATALOG_FILE": "${workspaceFolder}/generated/catalog/settlement-risk-spring.json"
+      }
+    },
+    "broker_money_market_service_generated": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "apps/mcp-fabric-server/catalog-runtime.js"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "CATALOG_FILE": "${workspaceFolder}/generated/catalog/broker-money-market-service.json"
+      }
+    },
+    "dtcc_intraday_service_generated": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "apps/mcp-fabric-server/catalog-runtime.js"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "CATALOG_FILE": "${workspaceFolder}/generated/catalog/dtcc-intraday-service.json"
+      }
+    },
+    "reference_data_service_generated": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "apps/mcp-fabric-server/catalog-runtime.js"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "CATALOG_FILE": "${workspaceFolder}/generated/catalog/reference-data-service.json"
+      }
+    }
+  }
+}

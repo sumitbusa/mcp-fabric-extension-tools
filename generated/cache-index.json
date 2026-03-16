@@ -1,0 +1,124 @@
+{
+  "projects": {
+    "trade-service": {
+      "fingerprint": "9a8f7ab935baa4e03bea4e450840954f5b36929a",
+      "routeCount": 7,
+      "updatedAt": "2026-03-14T09:02:38.829Z",
+      "frameworkSummary": {
+        "express-ast": 2,
+        "openapi": 5
+      },
+      "source": "generator-cli",
+      "generatorVersion": "0.5.0",
+      "detectionStages": [
+        "static-route-scan",
+        "ast-analysis",
+        "source-reflection",
+        "openapi-import"
+      ],
+      "avgToolConfidence": 0.58,
+      "avgSchemaConfidence": 0.7,
+      "openApiSources": [
+        "apps/demo-services/trade-service/openapi.json"
+      ]
+    },
+    "money-market-service": {
+      "fingerprint": "5121bb9b09f062ea4071f220fa74e93bff334aa9",
+      "routeCount": 6,
+      "updatedAt": "2026-03-14T09:02:38.877Z",
+      "frameworkSummary": {
+        "openapi": 3,
+        "express-ast": 3
+      },
+      "source": "generator-cli",
+      "generatorVersion": "0.5.0",
+      "detectionStages": [
+        "static-route-scan",
+        "ast-analysis",
+        "source-reflection",
+        "openapi-import"
+      ],
+      "avgToolConfidence": 0.54,
+      "avgSchemaConfidence": 0.64,
+      "openApiSources": [
+        "apps/demo-services/money-market-service/openapi.json"
+      ]
+    },
+    "settlement-risk-spring": {
+      "fingerprint": "933ff7df301413361cfb412e69e4431518694cd6",
+      "routeCount": 5,
+      "updatedAt": "2026-03-14T09:02:38.907Z",
+      "frameworkSummary": {
+        "openapi": 2,
+        "spring": 3
+      },
+      "source": "generator-cli",
+      "generatorVersion": "0.5.0",
+      "detectionStages": [
+        "static-route-scan",
+        "ast-analysis",
+        "source-reflection",
+        "openapi-import"
+      ],
+      "avgToolConfidence": 0.4,
+      "avgSchemaConfidence": 0.42,
+      "openApiSources": [
+        "apps/demo-services/settlement-risk-spring/openapi.json"
+      ]
+    },
+    "broker-money-market-service": {
+      "fingerprint": "fada602213d9071a4396d88fed93bd2f690eec93",
+      "routeCount": 7,
+      "updatedAt": "2026-03-14T09:02:38.943Z",
+      "frameworkSummary": {
+        "spring": 7
+      },
+      "source": "generator-cli",
+      "generatorVersion": "0.5.0",
+      "detectionStages": [
+        "static-route-scan",
+        "ast-analysis",
+        "source-reflection"
+      ],
+      "avgToolConfidence": 0.32,
+      "avgSchemaConfidence": 0.4,
+      "openApiSources": []
+    },
+    "dtcc-intraday-service": {
+      "fingerprint": "820dfeae9c99f7d6c07e410591f5adde2f209e5f",
+      "routeCount": 6,
+      "updatedAt": "2026-03-14T09:02:38.968Z",
+      "frameworkSummary": {
+        "spring": 6
+      },
+      "source": "generator-cli",
+      "generatorVersion": "0.5.0",
+      "detectionStages": [
+        "static-route-scan",
+        "ast-analysis",
+        "source-reflection"
+      ],
+      "avgToolConfidence": 0.32,
+      "avgSchemaConfidence": 0.38,
+      "openApiSources": []
+    },
+    "reference-data-service": {
+      "fingerprint": "9adae7ab4ec374c22e12b34b7a25e4f6315bf017",
+      "routeCount": 6,
+      "updatedAt": "2026-03-14T09:02:38.991Z",
+      "frameworkSummary": {
+        "spring": 6
+      },
+      "source": "generator-cli",
+      "generatorVersion": "0.5.0",
+      "detectionStages": [
+        "static-route-scan",
+        "ast-analysis",
+        "source-reflection"
+      ],
+      "avgToolConfidence": 0.3,
+      "avgSchemaConfidence": 0.36,
+      "openApiSources": []
+    }
+  }
+}

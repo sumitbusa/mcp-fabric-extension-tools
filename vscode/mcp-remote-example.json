@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "mcp-fabric-remote": {
+      "type": "http",
+      "url": "http://localhost:3333/mcp"
+    }
+  }
+}

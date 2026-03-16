@@ -1,0 +1,211 @@
+{
+  "name": "mcp-fabric-vscode-tools",
+  "displayName": "MCP Fabric VS Code Tools",
+  "description": "Use MCP Fabric capabilities as VS Code extension tools, without depending on MCP server registration in the editor.",
+  "version": "0.2.0",
+  "publisher": "demo",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": ["AI", "Other"],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:mcpFabric.startDemoServices",
+    "onCommand:mcpFabric.generateCatalogs",
+    "onCommand:mcpFabric.startFabricHttp",
+    "onCommand:mcpFabric.showDemoPrompts",
+    "onCommand:mcpFabric.checkConnectivity"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mcpFabric.startDemoServices",
+        "title": "MCP Fabric: Start Demo Services"
+      },
+      {
+        "command": "mcpFabric.generateCatalogs",
+        "title": "MCP Fabric: Generate Catalogs"
+      },
+      {
+        "command": "mcpFabric.startFabricHttp",
+        "title": "MCP Fabric: Start Fabric HTTP"
+      },
+      {
+        "command": "mcpFabric.showDemoPrompts",
+        "title": "MCP Fabric: Show Demo Prompts"
+      },
+      {
+        "command": "mcpFabric.checkConnectivity",
+        "title": "MCP Fabric: Check Connectivity"
+      }
+    ],
+    "configuration": {
+      "title": "MCP Fabric Tools",
+      "properties": {
+        "mcpFabricTools.fabricServerUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:3333/mcp",
+          "description": "Remote Fabric JSON-RPC endpoint used by the extension tools."
+        },
+        "mcpFabricTools.healthUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:3333/healthz",
+          "description": "Health endpoint used for connectivity checks."
+        },
+        "mcpFabricTools.defaultSessionId": {
+          "type": "string",
+          "default": "demo-1",
+          "description": "Session id used when the model does not provide one."
+        },
+        "mcpFabricTools.alwaysShowPrettyJson": {
+          "type": "boolean",
+          "default": true,
+          "description": "Return tool results as pretty-printed JSON text."
+        }
+      }
+    },
+    "languageModelTools": [
+      {
+        "name": "resolve_query",
+        "toolReferenceName": "resolve_query",
+        "displayName": "Resolve Query",
+        "modelDescription": "Create an action plan, choose the right resources and APIs, execute them through the local MCP Fabric runtime, and return a full trace and synthesized answer. Use this for most business-data questions.",
+        "userDescription": "Resolve a business query with a visible plan, execution trace, and final answer.",
+        "canBeReferencedInPrompt": true,
+        "tags": ["fabric", "plan", "api", "trace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Natural-language business query to resolve via the local MCP Fabric runtime."
+            },
+            "sessionId": {
+              "type": "string",
+              "description": "Optional session id for memory reuse across turns."
+            },
+            "autoExecute": {
+              "type": "boolean",
+              "description": "Whether to auto-execute the planned tools after planning.",
+              "default": true
+            },
+            "maxCandidates": {
+              "type": "number",
+              "description": "Maximum number of candidate tools to consider while planning.",
+              "default": 4
+            },
+            "reuseCached": {
+              "type": "boolean",
+              "description": "Whether cached session results may be reused for safe reads.",
+              "default": true
+            }
+          },
+          "required": ["query"]
+        }
+      },
+      {
+        "name": "plan_query",
+        "toolReferenceName": "plan_query",
+        "displayName": "Plan Query",
+        "modelDescription": "Create an action plan for a business query, including selected resources, candidate tools, and reasoning, without executing the APIs yet.",
+        "userDescription": "Plan a business query without executing it yet.",
+        "canBeReferencedInPrompt": true,
+        "tags": ["fabric", "plan"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Natural-language business query to plan."
+            },
+            "sessionId": {
+              "type": "string",
+              "description": "Optional session id for memory reuse."
+            },
+            "maxCandidates": {
+              "type": "number",
+              "description": "Maximum number of candidate tools to consider.",
+              "default": 4
+            }
+          },
+          "required": ["query"]
+        }
+      },
+      {
+        "name": "execute_plan",
+        "toolReferenceName": "execute_plan",
+        "displayName": "Execute Plan",
+        "modelDescription": "Execute a previously generated Fabric plan and return the payload construction, API trace, evidence, and synthesized answer.",
+        "userDescription": "Execute a saved Fabric plan.",
+        "canBeReferencedInPrompt": true,
+        "tags": ["fabric", "execute"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "planId": {
+              "type": "string",
+              "description": "Plan id returned from plan_query or resolve_query."
+            },
+            "sessionId": {
+              "type": "string",
+              "description": "Optional session id to associate with the execution."
+            },
+            "argumentsByTool": {
+              "type": "object",
+              "description": "Optional explicit arguments keyed by planned tool name."
+            },
+            "reuseCached": {
+              "type": "boolean",
+              "description": "Whether cached session results may be reused for safe reads.",
+              "default": true
+            },
+            "approvalId": {
+              "type": "string",
+              "description": "Optional approval id when the underlying plan required approval."
+            }
+          },
+          "required": ["planId"]
+        }
+      },
+      {
+        "name": "get_session_state",
+        "toolReferenceName": "get_session_state",
+        "displayName": "Get Session State",
+        "modelDescription": "Return Fabric session memory including remembered entities, cached results, and recent plans for a session.",
+        "userDescription": "Show Fabric session memory.",
+        "canBeReferencedInPrompt": true,
+        "tags": ["fabric", "memory"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "sessionId": {
+              "type": "string",
+              "description": "Session id whose state should be returned."
+            }
+          },
+          "required": ["sessionId"]
+        }
+      },
+      {
+        "name": "clear_session",
+        "toolReferenceName": "clear_session",
+        "displayName": "Clear Session",
+        "modelDescription": "Clear Fabric session memory so the next turn starts fresh.",
+        "userDescription": "Clear Fabric session memory.",
+        "canBeReferencedInPrompt": true,
+        "tags": ["fabric", "memory"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "sessionId": {
+              "type": "string",
+              "description": "Session id to clear."
+            }
+          },
+          "required": ["sessionId"]
+        }
+      }
+    ]
+  }
+}
